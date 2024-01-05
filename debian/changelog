@@ -1,0 +1,5 @@
+libjs-jush (2.0.2+git20210206+1-1) unstable; urgency=medium
+
+  * Initial release. (Closes: #1060071)
+
+ -- Alexandre Rossi <niol@zincube.net>  Fri, 05 Jan 2024 16:50:54 +0100

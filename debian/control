@@ -1,0 +1,23 @@
+Source: libjs-jush
+Section: web
+Priority: optional
+Maintainer: Alexandre Rossi <niol@zincube.net>
+Build-Depends:
+ debhelper-compat (= 13),
+ php-cli,
+Standards-Version: 4.6.2
+Rules-Requires-Root: no
+Homepage: https://jush.sourceforge.io/
+Vcs-Git: https://salsa.debian.org/js-team/libjs-jush.git
+Vcs-Browser: https://salsa.debian.org/js-team/libjs-jush
+
+Package: libjs-jush
+Architecture: all
+Depends: ${misc:Depends},
+Recommends: ${misc:Recommends},
+Description: JavaScript Syntax Highlighter
+ JavaScript Syntax Highlighter can be used for client-side syntax highlighting
+ of following languages: HTML, CSS, JavaScript, PHP, SQL, HTTP and SMTP
+ protocol, php.ini and Apache config.
+ .
+ jQuery plugin is also included.
