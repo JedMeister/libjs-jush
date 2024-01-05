@@ -1,3 +1,4 @@
 jush.js usr/share/javascript/jush
+jush.css usr/share/javascript/jush
 debian/jquery.jush.js usr/share/javascript/jush
 modules/*js usr/share/javascript/jush/modules
