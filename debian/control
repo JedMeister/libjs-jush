@@ -1,5 +1,5 @@
 Source: libjs-jush
-Section: web
+Section: javascript
 Priority: optional
 Maintainer: Alexandre Rossi <niol@zincube.net>
 Build-Depends:
