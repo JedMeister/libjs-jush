@@ -1,3 +1,10 @@
+libjs-jush (2.1.2-1) unstable; urgency=medium
+
+  * configure upstream monitoring and pristine-tar
+  * New upstream version 2.1.2
+
+ -- Alexandre Rossi <niol@zincube.net>  Fri, 14 Mar 2025 18:52:39 +0100
+
 libjs-jush (2.0.2+git20210206+1-1) unstable; urgency=medium
 
   * Initial release. (Closes: #1060071)
