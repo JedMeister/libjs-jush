@@ -125,7 +125,9 @@ jush.textarea = (function () {
 		}
 	}
 	
-	function highlight(pre, forceNewUndo) {
+	var forceNewUndo = true;
+	
+	function highlight(pre) {
 		var start = pre.lastPos;
 		pre.lastPos = undefined;
 		var innerHTML = pre.innerHTML;
@@ -153,6 +155,7 @@ jush.textarea = (function () {
 			if (forceNewUndo || !pre.jushUndo.length || pre.jushUndo[pre.jushUndoPos].end !== start) {
 				pre.jushUndo.push({ text: pre.jushTextarea.value, start: start, end: (forceNewUndo ? undefined : end) });
 				pre.jushUndoPos++;
+				forceNewUndo = false;
 			} else {
 				pre.jushUndo[pre.jushUndoPos].text = pre.jushTextarea.value;
 				pre.jushUndo[pre.jushUndoPos].end = end;
@@ -160,10 +163,8 @@ jush.textarea = (function () {
 		}
 	}
 	
-	function keyup() {
-		if (this.keydownCode != 229) { // 229 - IME composition
-			highlight(this);
-		}
+	function input() {
+		highlight(this);
 	}
 	
 	function paste(event) {
@@ -173,7 +174,13 @@ jush.textarea = (function () {
 			if (document.execCommand('insertHTML', false, jush.htmlspecialchars(event.clipboardData.getData('text')))) { // Opera doesn't support insertText
 				event.preventDefault();
 			}
-			highlight(this, true);
+			forceNewUndo = true; // highlighted in input
+		}
+	}
+	
+	function click(event) {
+		if ((event.ctrlKey || event.metaKey) && event.target.href) {
+			open(event.target.href);
 		}
 	}
 	
@@ -198,8 +205,9 @@ jush.textarea = (function () {
 		pre.jushUndoPos = -1;
 		pre.keydownCode = 0;
 		pre.onkeydown = keydown;
-		pre.onkeyup = keyup;
+		pre.oninput = input;
 		pre.onpaste = paste;
+		pre.onclick = click;
 		pre.appendChild(document.createTextNode(el.value));
 		highlight(pre);
 		if (el.spellcheck === false) {

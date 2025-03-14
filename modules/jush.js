@@ -1,5 +1,5 @@
 /** JUSH - JavaScript Syntax Highlighter
-* @link http://jush.sourceforge.net
+* @link https://jush.sourceforge.io/
 * @author Jakub Vrana, https://www.vrana.cz
 * @copyright 2007 Jakub Vrana
 * @license https://www.apache.org/licenses/LICENSE-2.0 Apache License, Version 2.0
@@ -11,7 +11,7 @@ unnecessary escaping (e.g. echo "\'" or ='&quot;') is removed
 */
 
 var jush = {
-	create_links: true, // string for extra <a> parameters, e.g. ' target="_blank"'
+	create_links: true, // string for extra <a> parameters, e.g. 'target="_blank"'
 	timeout: 1000, // milliseconds
 	custom_links: { }, // { state: [ url, regexp ] }, for example { php : [ 'doc/$&.html', /\b(getData|setData)\b/g ] }
 	api: { }, // { state: { function: description } }, for example { php: { array: 'Create an array' } }
@@ -127,7 +127,7 @@ var jush = {
 	create_link: function (link, s, attrs) {
 		return '<a'
 			+ (this.create_links && link ? ' href="' + link + '" class="jush-help"' : '')
-			+ (typeof this.create_links == 'string' ? this.create_links : '')
+			+ (typeof this.create_links == 'string' ? ' ' + this.create_links : '')
 			+ (attrs || '')
 			+ '>' + s + '</a>'
 		;
@@ -159,6 +159,7 @@ var jush = {
 							case 'http': link = link.replace(/\$1/g, arguments[i].toLowerCase()); break;
 							case 'sql': link = link.replace(/\$1/g, arguments[i].replace(/\b(ALTER|CREATE|DROP|RENAME|SHOW)\s+SCHEMA\b/, '$1 DATABASE').toLowerCase().replace(/\s+|_/g, '-')); break;
 							case 'sqlset': link = link.replace(/\$1/g, (links2.test(arguments[i].replace(/_/g, '-')) ? arguments[i].replace(/_/g, '-') : arguments[i]).toLowerCase()); break;
+							case 'sqlstatus': link = link.replace(/\$1/g, (/mariadb/.test(url[0]) ? arguments[i].toLowerCase() : arguments[i])); break;
 							case 'sqlite': link = link.replace(/\$1/g, arguments[i].toLowerCase().replace(/\s+/g, '')); break;
 							case 'sqliteset': link = link.replace(/\$1/g, arguments[i].toLowerCase()); break;
 							case 'sqlitestatus': link = link.replace(/\$1/g, arguments[i].toLowerCase()); break;
