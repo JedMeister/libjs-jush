@@ -1,5 +1,7 @@
 # composer actually not used for building
 composer-package-without-pkg-php-tools-builddep [composer.json]
+# gets rebuilt at package build time
+source-is-missing [jush.js]
 # this is an inlined list of tags to highlight
 source-is-missing [modules/jush-cnf.js]
 source-is-missing [modules/jush-http.js]
